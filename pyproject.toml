@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wechat-ilink-grokbot-bridge"
+version = "0.1.0"
+description = "Bridge WeChat iLink / ClawBot messages to a Grok Bot webhook routine and send replies back."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "wechat-ilink-grokbot-bridge contributors"}]
+keywords = ["wechat", "ilink", "grok", "bridge"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+wechat-ilink-grokbot-bridge = "wechat_ilink_grokbot_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

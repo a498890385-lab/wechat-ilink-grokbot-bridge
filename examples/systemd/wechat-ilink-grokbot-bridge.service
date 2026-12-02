@@ -1,0 +1,24 @@
+[Unit]
+Description=WeChat iLink to Grok Bot bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 改成运行桥接的系统用户。数据目录要属于这个用户。
+User=bridge
+Group=bridge
+WorkingDirectory=/opt/wechat-ilink-grokbot-bridge
+EnvironmentFile=/etc/wechat-ilink-grokbot-bridge.env
+# 桥接在你自己的电脑或 VPS、例程在别处时保留 --callback。
+# 例程就在这台机器上、只用本机 CLI 回消息时，删掉 --callback。
+# 只想验证微信收发、先不要打 Grok Bot 时，把下一行换成：
+# ExecStart=/usr/bin/python3 -m wechat_ilink_grokbot_bridge run --echo
+ExecStart=/usr/bin/python3 -m wechat_ilink_grokbot_bridge run --callback
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
